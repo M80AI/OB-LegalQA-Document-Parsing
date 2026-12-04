@@ -102,7 +102,7 @@ def _verdict_payload(text: str) -> dict | None:
             return None
         try:
             payload, end = decoder.raw_decode(body, start)
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RecursionError):
             index = start + 1
             continue
         if isinstance(payload, dict) and isinstance(payload.get("verdicts"), list):
